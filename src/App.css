@@ -3,10 +3,10 @@
    Colours and sizes are set once here, then reused below.
    ========================================================= */
 :root {
-  --brand: #111827;        /* header / main buttons */
-  --accent: #393a3a;    
-  --accent-dark: #393a3a;
-  --bg: #f6f7f9;           /* page background */
+  --brand: #111827;   
+  --accent: #3f3f3f;        
+  --accent-dark: #262626;   
+  --bg: #f6f7f9;         
   --card: #ffffff;
   --text: #1f2937;
   --muted: #6b7280;
@@ -124,7 +124,7 @@ input[type="text"] {
 input[type="text"]:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+  box-shadow: 0 0 0 4px rgba(63, 63, 63, 0.15);
 }
 
 /* =========================================================
@@ -469,4 +469,54 @@ button:active {
 
 .buy-btn:hover {
   background: var(--accent-dark);
+}
+
+/* =========================================================
+   Discount code
+   ========================================================= */
+.discount {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Overrides the search bar styles (no icon, not full width) */
+.discount input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-image: none;
+  box-shadow: none;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.discount input[type="text"]::placeholder {
+  text-transform: none;
+}
+
+.discount button {
+  padding: 10px 16px;
+}
+
+.code-message {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.code-message.valid {
+  color: #16a34a;
+}
+
+.code-message.invalid {
+  color: #dc2626;
+}
+
+/* Total after discount */
+.shopping-cart h3.discounted-total {
+  margin-top: 8px;
+  background: #f0fdf4;
+  color: #16a34a;
 }
