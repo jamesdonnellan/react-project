@@ -1,16 +1,40 @@
-# React + Vite
+# React Project - Shopping Cart Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The task for the project was to develop a Shopping Cart Application using React. To demonstrate my understanding of React fundamentals including components, props, state management, hooks, context, and array methods.
 
-Currently, two official plugins are available:
+![Home Page](image.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Product catalogue with 10 products across 3 categories
+- Search products by name
+- Filter products by category
+- Add and remove items, with duplicates shown as x2, x3
+- Cart statistics: total items, total value and items per category
+- Stock levels, with a Sold Out button when a product runs out
+- Buy button that updates stock and empties the cart
+- Pop-up showing the number of items in the cart
+- Browser tab title shows the item count
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+## React Components Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Created reusable React components
+- Passed data using props
+- Managed state with useState()
+- Shared application data using useContext()
+- Performed side effects with useEffect()
+- Used map(), filter(), and reduce()
+
+
+## Built With
+
+- React
+- Vite
+- CSS
+
+
+## How to Run
+
+npm install
+npm run dev
