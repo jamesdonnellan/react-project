@@ -1,10 +1,11 @@
 import { useState, useContext } from 'react'
-import { categories } from './data/products.js'
 import { CartContext } from './context/CartContext.jsx'
 import ProductList from './components/ProductList.jsx'
 import Cart from './components/Cart.jsx'
 import Statistics from './components/Statistics.jsx'
 import './App.css'
+
+const categories = ["Electronics", "Games", "Clothing"]
 
 function App() {
   const [search, setSearch] = useState("")

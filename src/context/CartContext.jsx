@@ -1,17 +1,22 @@
 import { createContext, useState } from 'react'
-import { products as productsData } from '../data/products.js'
+import productsData from '../data/products.js'
 
 export const CartContext = createContext()
 
-export function CartProvider({ children }) {
+export function CartProvider(props) {
   const [products, setProducts] = useState(productsData)
   const [items, setItems] = useState([])
+
+  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)
 
   function addItemToCart(product) {
     const existing = items.find((item) => item.id === product.id)
     const inCart = existing ? existing.quantity : 0
 
-    if (inCart >= product.stock) return
+    if (inCart >= product.stock) {
+      return
+    }
 
     if (existing) {
       setItems(items.map((item) =>
@@ -23,24 +28,24 @@ export function CartProvider({ children }) {
   }
 
   function removeItemFromCart(id) {
-    setItems(
-      items
-        .map((item) => item.id === id ? { ...item, quantity: item.quantity - 1 } : item)
-        .filter((item) => item.quantity > 0)
+    const updatedItems = items.map((item) =>
+      item.id === id ? { ...item, quantity: item.quantity - 1 } : item
     )
+    setItems(updatedItems.filter((item) => item.quantity > 0))
   }
 
   function buyItems() {
-    setProducts(products.map((product) => {
+    const updatedProducts = products.map((product) => {
       const cartItem = items.find((item) => item.id === product.id)
       return cartItem ? { ...product, stock: product.stock - cartItem.quantity } : product
-    }))
+    })
+    setProducts(updatedProducts)
     setItems([])
   }
 
   return (
-    <CartContext.Provider value={{ products, items, addItemToCart, removeItemFromCart, buyItems }}>
-      {children}
+    <CartContext.Provider value={{ products, items, total, totalItems, addItemToCart, removeItemFromCart, buyItems }}>
+      {props.children}
     </CartContext.Provider>
   )
 }

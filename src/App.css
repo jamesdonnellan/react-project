@@ -396,7 +396,7 @@ button:active {
    Footer (added by CSS)
    ========================================================= */
 #root::after {
-  content: "© 2026 Shopping Cart App  ·  Built with React";
+  content: "G00434671 - James Donnellan";
   display: block;
   width: 100vw;
   margin-left: calc(50% - 50vw);
